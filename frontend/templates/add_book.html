@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load form_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Add a New Book</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="id_title" class="form-label">Title</label>
+            {{ form.title|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_ISBN" class="form-label">ISBN</label>
+            {{ form.ISBN|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_publication_date" class="form-label">Publication Date</label>
+            {{ form.publication_date|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_total_copies" class="form-label">Total Copies</label>
+            {{ form.total_copies|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_author" class="form-label">Author</label>
+            {{ form.author|add_class:"form-select" }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Book</button>
+        <a href="{% url 'books' %}" class="btn btn-secondary ms-2">Back to Books</a>
+    </form>
+</div>
+{% endblock %}

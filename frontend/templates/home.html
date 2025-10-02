@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to the Library</h1>
+    <p class="lead">Manage Books, Authors, and Loans</p>
+
+    <div class="d-grid gap-2 d-md-block mt-4">
+        <a href="{% url 'books' %}" class="btn btn-primary btn-lg">Books</a>
+        <a href="{% url 'authors' %}" class="btn btn-secondary btn-lg">Authors</a>
+        <a href="{% url 'loans' %}" class="btn btn-success btn-lg">Loans</a>
+        {% if request.session.access_token %}
+            <a href="{% url 'logout' %}" class="btn btn-danger btn-lg">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-info btn-lg">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-warning btn-lg">Register</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

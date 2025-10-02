@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load form_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Add a New Author</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="id_first_name" class="form-label">First Name</label>
+            {{ form.first_name|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_last_name" class="form-label">Last Name</label>
+            {{ form.last_name|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_date_of_birth" class="form-label">Date of Birth</label>
+            {{ form.date_of_birth|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_nationality" class="form-label">Nationality</label>
+            {{ form.nationality|add_class:"form-control" }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Author</button>
+        <a href="{% url 'authors' %}" class="btn btn-secondary ms-2">Back to Authors</a>
+    </form>
+</div>
+{% endblock %}

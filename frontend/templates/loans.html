@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Loans{% endblock %}
+
+{% block content %}
+<h2>Loans</h2>
+
+{% if messages %}
+<div>
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if request.session.is_admin %}
+<a href="/loans/add/" class="btn btn-success mb-3">Add Loan</a>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for loan in loans %}
+        <tr>
+            <td>{{ loan.user.username }}</td>
+            <td>{{ loan.book.title }}</td>
+            <td>{{ loan.borrow_date|date:"d M Y H:i" | default:"-" }}</td>
+            <td>{{ loan.return_date|date:"d M Y H:i" | default:"-" }}</td>
+            <td>
+                {% if loan.status == "returned" %}
+                    <span class="text-success">{{ loan.status|capfirst }}</span>
+                {% else %}
+                    <span class="text-danger">{{ loan.status|capfirst }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if loan.status != "returned" and request.session.is_admin %}
+                    <form action="{% url 'return_loan' loan.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-warning btn-sm">Return Book</button>
+                    </form>
+                {% elif loan.status == "returned" %}
+                    <span class="text-success">Returned</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No loans found for your account.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
